@@ -1,0 +1,71 @@
+GET http://127.0.0.1:5000
+
+
+### Log-in
+POST http://127.0.0.1:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "your2@email.com",
+  "password": "0987654321"
+} 
+
+###  Sign up
+POST http://127.0.0.1:5000/auth/sign-up
+Content-Type: application/json
+
+{
+    "email": "your2@email.com",
+    "name": "Muhammad",
+    "age": 18,
+    "field": "Frontend",
+    "password": "1234567890"
+}
+
+### forgot-password
+POST http://127.0.0.1:5000/auth/forgot-password
+Content-Type: application/json
+
+
+{
+  "email": "adesanyamuhammad@gmail.com",
+  "password": "12345"
+}
+
+
+### reset-password
+POST http://127.0.0.1:5000/auth/reset-password
+Content-Type: application/json
+
+{
+  "token": "",
+  "newPassword": "anything"
+}
+
+
+### Get User Profile 
+GET http://127.0.0.1:5000/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoieW91cjJAZW1haWwuY29tIiwiaWF0IjoxNzcwMjgzNTEyLCJleHAiOjE3NzA4ODgzMTJ9.sqnuhuRkbC60Ah6x4_TCafa7qrxR1whlGHmbcrsfHGU
+
+
+### Update User Profile
+PUT http://127.0.0.1:5000/profile
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoieW91cjJAZW1haWwuY29tIiwiaWF0IjoxNzcwMjgzNTEyLCJleHAiOjE3NzA4ODgzMTJ9.sqnuhuRkbC60Ah6x4_TCafa7qrxR1whlGHmbcrsfHGU
+
+{
+  "name": "Muhammad Adesanya",
+  "age": 10,
+  "field": "Fullstack"
+}
+
+
+### Change Password
+PATCH http://127.0.0.1:5000/profile/change-password
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoieW91cjJAZW1haWwuY29tIiwiaWF0IjoxNzcwMjgzNTEyLCJleHAiOjE3NzA4ODgzMTJ9.sqnuhuRkbC60Ah6x4_TCafa7qrxR1whlGHmbcrsfHGU
+
+{
+  "oldPassword": "1234567890",
+  "newPassword": "0987654321"
+}
